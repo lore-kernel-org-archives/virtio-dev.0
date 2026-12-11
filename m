@@ -1,86 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934852;
-	b=KYJOH8Zmcs+gNMk2D4piFjOWTnqee8Q1I2L6f+A8H9VUzrQZelxbExkSsky8CYxArs6I
-	 k73oLIya0nI6DhK2Fhy5UDpWqCXtnrkefvBJkWRNN/1nbcAA5gfp+CaRJszWo+JGuxhMK
-	 8e+7/ulpOP4XlVzKtdTh2u9jYFOR3cNe6OaFSigqqCJLg5kx+nU639twN5FSYFoRuM6Ub
-	 5cQpdIbs8lP0Wl8/kebDFOGWWLNgvdQVlE6FRaVwkI5Zn8j4Ql8KiF7vHervOJ311+I7A
-	 2nGp55m4+Qlx7/groebfx7LgRUaafquk2WaGoZ8UuqUib6maUG0vfR8ZC7DG/iqiV6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934852;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding;
-	bh=rc6++e/YJ5I86kkXN9dlm+c58WKi/0p57uMjwuIuIlw=;
-	b=XZ/PCVHgnIwh9aS0CtgPkoQ3J4wgQhxd/VZWmg/OozI4JR78ojTfFMRxLHXvV3T6V9HB
-	 S5hqZnV2d++naJssNm/0YdOBxOH6WDghDNe7wyJw9Npwj4vW8yPP5OOmEys6Idv8vs2Bx
-	 iLYtpljQt6AbD107CcDOzs3REiv31rNPaM0XJt7MpApJnWoz/SD/O7A/DuEU42hqERxCT
-	 E87dCy5ByheUGRVv5SBZWKDbxykBPh03QoaarPhTyqarZVJ+qZEDUFgBURG+pFFYU0dND
-	 XwvRinIU3UOFTAwwukb/apIL0wNMBSsJEubfBsnmRe9c/hGC8Tj4OC2uBBiy/TwEIlA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="goT8R/O2";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796970424;
+	b=Vyf52A2i3MCjob3/nDUQHyj8hVi0QNjbRy0xpb7SbcZmrD0crM6P16O0oS0DiNvGn1qk
+	 zOb1OIZKXeP5MSBMSnFVl43GVsEJa92u6ooxH4417+uVqoO2HVs/NpNYw95CUULUfffhC
+	 OVxY+E6akNPJqbANe/UHmG88qDsRhoizRYOUMP6ADEcS8i+5RdCCAPomywPmhXf91DEPf
+	 NGo5MLyuVtWT9Oib6iIcA+GPnb5AQKlWNvlaF5gZCRD0LfZixuxK5wWWKUotxN7lzYJwx
+	 1WEok8jZkWfigrutOIxHR/5ImLPM+NjkA/zufPqWpiMnx63vK/QM3jqi2f3y2x2zayg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970424;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=o6txRzjlLBNHnHycGdeLk3JEYvemJn3r8cCoo3ey4VA=;
+	b=Ps18NgUSKhDSiGt3Iigb8zFHDMNkH7iDnT+fHnxLrSEnw6yJEZV5KEgfgZJkc1h1ELbu
+	 YnSn5HgV6g77K46ikPMkLsFywYO0iQS96fJgCT1z4A0KIQTW1Wp9JDbgKlSlEMvuPCC7t
+	 G3Wctnue/AlNGbBClfGrimZZLs70CEbgnSLW8O883uKrR/9SlktqlYUwamhLI3Z1ZCV+p
+	 8iu301PxO1x6i17s0NFA8AVSyOZz91RxW1itRRxHr8H8SkHIRZRsuRS5wCUqpz0nbbUGZ
+	 37IvXjgikJbAjTbF6sRuunmzbNWEZNqQYXSclX8hV27QZpJiukHfrJquzeeYX7/MdoQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bTAo4AAZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F94606A31A
-	for <virtio-dev@lists.linux.dev>; Thu, 10 Dec 2026 20:34:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F94606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8435606A682
+	for <virtio-dev@lists.linux.dev>; Fri, 11 Dec 2026 06:27:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8435606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=goT8R/O2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796934851;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rc6++e/YJ5I86kkXN9dlm+c58WKi/0p57uMjwuIuIlw=;
-	b=goT8R/O2pWkzD8Ctr8IVU7XZh7SKbrg3Lu7hZb0w9H9O/b7FbZdi18CANY3euSFbdlWiW6
-	7pyhpNvUETxv0B4jO4VU4Cl5jankxy9gMc/dfMODjdIHns8pvg9btS3ECwhcbqf6n1ekCi
-	HdJEXk17+6oKQ0GUPdxblSW8cBmSbE4=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-193-rB-Rx3l-MCusT-xf98uEHw-1; Thu,
- 10 Dec 2026 20:34:06 +0000
-X-MC-Unique: rB-Rx3l-MCusT-xf98uEHw-1
-X-Mimecast-MFC-AGG-ID: rB-Rx3l-MCusT-xf98uEHw_1796934844
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1B6F3180047A;
-	Thu, 10 Dec 2026 20:34:04 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id F29381956086;
-	Thu, 10 Dec 2026 20:34:02 +0000 (UTC)
-Date: Thu, 10 Dec 2026 15:34:01 -0500
-From: Stefan Hajnoczi <stefanha@redhat.com>
-To: Keiichi Watanabe <keiichiw@google.com>
-Cc: virtio-dev@lists.linux.dev, virtualization@lists.linux.dev,
-	qemu-devel@nongnu.org, Joe Hattori <hattorij@google.com>,
-	Jonathan Protzenko <protz@google.com>,
-	Andrew Walbran <qwandor@google.com>,
-	Dmitry Torokhov <dtor@google.com>, Will Deacon <will@kernel.org>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Cornelia Huck <cohuck@redhat.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	Jason Wang <jasowang@redhat.com>,
-	Anatol Belski <anbelski@linux.microsoft.com>,
-	Dylan Reid <dgreid@gmail.com>, Daniel Verkamp <drv@meta.com>,
-	siddharth.priya@uwaterloo.ca
-Subject: Re: [ANNOUNCE] lean-virtio: executable Lean 4 specification for
- VIRTIO 1.4
-Message-ID: <20261210203401.GA401640@shajnocz.csb>
-References: <20261209164510.4145983-1-keiichiw@google.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bTAo4AAZ
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6ba2bd43dd8so4547a12.1
+        for <virtio-dev@lists.linux.dev>; Thu, 10 Dec 2026 22:27:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796970421; cv=none;
+        d=google.com; s=arc-20260327;
+        b=tB4HcslH+cZ9Lo/x2zQBdjse00i1RX8l2Qt3jVS8X+pIC+aFAA1WeHxyiaEFYJaM3e
+         09kLpW+k0vYpijwHlH1g5buZIkCcPmaMB+75uVt7UHl80J01QPXfrDUxoTLij8dbjEXu
+         /ZhSlPc7fr9B+zEcvJH386z3mVHwCUCno2ReRtj3lFoWWR5SM8GU6T//OCTaDDV0BlH3
+         JxLcTLrPxf/ucO3vEd0WQXlAL8TJLCzbiLmZZG6NNfXOrC1lTgiIoKnCN7fmqHY7LSCJ
+         ILCC+g0WM5R7AJPPZrn/urID2xrHUcPubL1tKXrrX4WeS48SWgTBWXMTDtLZRa1ctYc0
+         W6Kw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=o6txRzjlLBNHnHycGdeLk3JEYvemJn3r8cCoo3ey4VA=;
+        fh=DE2vs5RY2Dkl17abWeTIqf418ppL/xrwC6YlPyBSchU=;
+        b=XARvjMkZkaArcA2rOKp1xGGSX7kyjQsAE/MI9JrEKLPVlscQv2xdlgQcbZQq6AOH5H
+         t/1GVQxk5E69LPiMVUq6MAEpjAIYLaMMheTYv3j4F+6UkdTTIpyP9S0RzL2D/DIPwxCf
+         idkoaH4libkK2aSD3uNVDoUbdq+XYu+ABPy/AmWflnp9TWTGFOjq7U/JcyYcsPGrEVlg
+         xOzqi58YrHdbVMNfejbmDvVx/T+YlICrTdg/5YqmPvnOb/KfPWEr7Wi1QpNfre9OO6Xb
+         waCJatdq0MnGSqLU5aB5GOYXlfSkpuhfFmYr3EAQfzzHNh1h1Uk3eKhTYvyzTWs7PfFm
+         dSPw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796970421; x=1797575221; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=o6txRzjlLBNHnHycGdeLk3JEYvemJn3r8cCoo3ey4VA=;
+        b=bTAo4AAZGafAnPmFsU0IU9u9rk9yjBqbKr9V0vThQd/p7dOfeABwedYPnq5r5oR7Qn
+         0ufcCi3AcdGOvbBwJnLCw/lFn6B0//+y9XmjlHqS0vmGiuv1I5I+hyzpVaXrkffbIwAX
+         zS1FU4b0wfkwQ71RkWTXH6FLWHxwI3Dmmr+Ye38CxRNhC/jg4tc9K/SGM8HBkrJ2eKhW
+         Dyl8p2fZVv7y9bZfF38roCGcYR8KzLNEV9zpIoy6NbYPr1G7L1MI6EVhypLO+2NC4yMt
+         7QjuDlyPxcNXe+bIYdBlKWZbQt+1qaNAbn7ngKda3mlWW1s3RyFFtlvAJye/jKqp43Nz
+         dfWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796970421; x=1797575221;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o6txRzjlLBNHnHycGdeLk3JEYvemJn3r8cCoo3ey4VA=;
+        b=BIgr0qapntWMe1aKfP3R53X45RjTvzuIRw8GwN9DZ+fo05Pn2ZytZSsflV+KxReodd
+         VhQUa6P3ZDMkf+k3OqD2G0IIcTQLuigOct2IWBmg5w+rErhKMxXzsFXESZG2/i3EY1ro
+         3eGExjNkTtdQ7M88Xqw0C8fZ7feQJ8MxnrNvAOAjJUbSm/eDCW5H6sxPOkxxe86mmoGk
+         JEvssmBsVUjmJHKXexYKr7WDW1aqM/u1G6gFxmeV2E3r3upbal4iSLL/dtW1v4viAIY7
+         OCIb547STRynUo6VtZQ1X/JbyXL2MOQAv7/6Ekt5Lr8tq74AUqJ0BY0dSjZGuDCnsFaD
+         5EAA==
+X-Forwarded-Encrypted: i=1; AL+hErEU5JhwD+7Mkcl+GP9l/WRmQ80BixVpKtZkkoc767UHj16+g3NelucmRMF1nAvtv9Q1Dxl2dzqBlTue@lists.linux.dev
+X-Gm-Message-State: AB4q+uGFif02gR3/R874I7KFO7b2hTNjhymJP6oOaSh5Elk9GB2ZhlRB
+	GgNee2xblUvEjFkvBZhzvHdpsqQAn3XRFFKfKHGVT7R2SDJPvTUzQuAqmcjx8FeLA9d6gN4jKs0
+	y+lSWXDCC8cW9Ft3pzAKAbentn4h1EhXmLA+77yfa
+X-Gm-Gg: AZFdTZerl/8jWiMB4mjxuOHk/DBRFG+1gd4yet1NIVUpMtG4LUGT02PGTXyVRfjiyI1
+	LbU+D4ktm6RdkU5Oeq1pZOwiYCf9fpofSom3TQqZOshUd5WoxzH2NOKoMA+Vv0bqx5TZUI5SJ4z
+	GADGS5/0iYoMA15C55VXzPtVfeMIle4k3ukA/q1R+rN1Vml3VyP8g0PlAMBDxq5zD6O6c94JEaX
+	K5+j1TPVpNRpObA8n041mj1moATzNv5IB7RfitzzGvWQUvMRKTWjSYiC4lX7sQnsiYUjzBJKeF1
+	qmv9AbW9wA5AbZOr/YP0H1I6Tz1NcVAz1fOoxDLTB7ZsT6DCLjbRPJ3VNgcJ1YoiJc5uD8/P+0I
+	QSh3F6BB/fqr8Xf4keY/FlHT6xcch/EgWCwRqk+lWezM8+yLtDI+Pwvkluu+EozQ1Gf7HPI7odO
+	E5jtWoBp3Uc3w=
+X-Received: by 2002:aa7:cf8f:0:b0:6bc:c273:996b with SMTP id
+ 4fb4d7f45d1cf-6c2307a98afmr3815a12.31.1796970420858; Thu, 10 Dec 2026
+ 22:27:00 -0800 (PST)
 X-Mailing-List: virtio-dev@lists.linux.dev
 List-Id: <virtio-dev.lists.linux.dev>
 List-Post: <mailto:virtio-dev@lists.linux.dev>
@@ -90,82 +105,68 @@ List-Unsubscribe: <mailto:virtio-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261209164510.4145983-1-keiichiw@google.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: sgpSSrLV12LBlP0iFm1yfKFVpkCY7XDZ_hC5m1QeAgQ_1796934844
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+References: <20261209164510.4145983-1-keiichiw@google.com> <20261210203401.GA401640@shajnocz.csb>
+In-Reply-To: <20261210203401.GA401640@shajnocz.csb>
+From: Joe Hattori <hattorij@google.com>
+Date: Fri, 11 Dec 2026 15:26:48 +0900
+X-Gm-Features: Aa3M54pww9aZ35rLwi6PKsX8FS-vTF3fC2J8gK_rgL0ha4QH0L1QKxN5nTTJcc0
+Message-ID: <CAFD4b0jy3KOe-OTaFTaVJbhH4Jo7iyJ-dDV-2wruEcb5023Ajg@mail.gmail.com>
+Subject: Re: [ANNOUNCE] lean-virtio: executable Lean 4 specification for
+ VIRTIO 1.4
+To: Stefan Hajnoczi <stefanha@redhat.com>
+Cc: Keiichi Watanabe <keiichiw@google.com>, virtio-dev@lists.linux.dev, 
+	virtualization@lists.linux.dev, qemu-devel@nongnu.org, 
+	Jonathan Protzenko <protz@google.com>, Andrew Walbran <qwandor@google.com>, Dmitry Torokhov <dtor@google.com>, 
+	Will Deacon <will@kernel.org>, "Michael S. Tsirkin" <mst@redhat.com>, Cornelia Huck <cohuck@redhat.com>, 
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Jason Wang <jasowang@redhat.com>, 
+	Anatol Belski <anbelski@linux.microsoft.com>, Dylan Reid <dgreid@gmail.com>, 
+	Daniel Verkamp <drv@meta.com>, siddharth.priya@uwaterloo.ca
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 10:45:10AM -0600, Keiichi Watanabe wrote:
-> Hi everyone,
-> 
-> We are announcing lean-virtio [1], an open-source, executable Lean 4
-> specification of OASIS VIRTIO 1.4 CS01. It currently covers
-> Split/Packed virtqueues, Modern PCI/MMIO transports, and
-> Console/Entropy devices, and we plan to expand coverage going forward.
-> We also publish a side-by-side HTML viewer [2] mapping the OASIS text
-> to Lean (no Lean installation required):
-> 
-> Repo:   https://github.com/google/lean-virtio
-> Viewer: https://google.github.io/lean-virtio/
-> 
-> We see three main benefits to this approach:
-> 
-> 1. Improving spec clarity and correctness through formalization
->    Formalizing the OASIS text in Lean surfaced 26 ambiguities,
+On Fri, Dec 11, 2026 at 5:34=E2=80=AFAM Stefan Hajnoczi <stefanha@redhat.co=
+m> wrote:
+>
+> On Wed, Dec 09, 2026 at 10:45:10AM -0600, Keiichi Watanabe wrote:
+> > Hi everyone,
+> >
+> > We are announcing lean-virtio [1], an open-source, executable Lean 4
+> > specification of OASIS VIRTIO 1.4 CS01. It currently covers
+> > Split/Packed virtqueues, Modern PCI/MMIO transports, and
+> > Console/Entropy devices, and we plan to expand coverage going forward.
+> > We also publish a side-by-side HTML viewer [2] mapping the OASIS text
+> > to Lean (no Lean installation required):
+> >
+> > Repo:   https://github.com/google/lean-virtio
+> > Viewer: https://google.github.io/lean-virtio/
+> >
+> > We see three main benefits to this approach:
+> >
+> > 1. Improving spec clarity and correctness through formalization
+> >    Formalizing the OASIS text in Lean surfaced 26 ambiguities,
+>
+> Does "surfaced" mean they became apparent to the author while writing
+> Lean or is there some formalization that detected the missing read
+> barrier?
 
-Does "surfaced" mean they became apparent to the author while writing
-Lean or is there some formalization that detected the missing read
-barrier?
+It is a mix of both. Some items became clear while writing the Lean
+model, and others came from the formalization itself: failed proofs,
+counterexamples, or testing against the executable spec.
 
->    omissions, and spec bugs [3] -- for example, a missing read barrier
->    in the Split used-ring consumer pseudocode (§2.7.8.3 / §2.7.14). We
->    are happy to discuss them here and also plan to upstream
->    clarification proposals to virtio-comment@. Proving theorems and
->    witnesses over the formalization further shows that, at the spec
->    level, the rules are mutually consistent once those issues are
->    resolved.
-> 
-> 2. Formal verification of implementations (WIP)
->    Using Aeneas [4] to translate Rust to Lean 4, we are verifying both
->    a guest driver (virtio-drivers [5]) and a VMM (crosvm [6]). Beyond
->    spec conformance, we aim to prove safety under adversarial peers:
->    e.g., that a VMM stays safe against a malicious guest (such as
->    panic-freedom and termination, depending on the VMM and verifier),
->    as well as driver safety under an untrusted host.
-> 
-> 3. Using the spec as an executable oracle
->    Because the Lean spec is executable, it compiles into a standalone
->    oracle for differential testing. The repo includes a lightweight C99
->    trace recorder and offline auditor (with a QEMU walkthrough [7], and
->    no Lean linkage in the VMM/device under test). While existing
->    fuzzing mostly targets crashes, this also catches subtler spec
->    violations. It complements frameworks like virtio-villain [8];
->    running its in-scope tests against lean-virtio helped cross-validate
->    both the spec and a few edge-case test assumptions.
-> 
-> We have also run preliminary tests against several open-source VMMs and
-> guest drivers. We have started reporting the issues we found and will
-> continue reporting the rest to each project as we go.
-> 
-> Feedback is very welcome!
+The missing read barrier is one of the latter. We modeled the
+virtqueue memory ordering under RC11 and tried to prove that the driver
+never reads a stale used ring entry or buffer. The proof only goes
+through with a driver barrier between reading used idx and reading the
+entry, and the spec does not require one. Without it, Lean gives a
+concrete execution where the driver sees the new used idx but reads the
+old buffer contents [1].
 
-Thanks for sharing this!
+For reference, I sent a patch that adds the requirement [2].
 
-Stefan
+[1] https://github.com/google/lean-virtio/blob/2436f70e7bc29f81b7d1dbba15a5=
+162a71c9fdfe/LeanVirtio/Proofs/Virtqueue/Ordering/Split.lean#L259
+[2] https://lore.kernel.org/virtio-comment/20261211055004.115165-1-hattorij=
+@google.com/
 
-> Best regards,
-> Keiichi Watanabe and Joe Hattori
-> 
-> [1] https://github.com/google/lean-virtio
-> [2] https://google.github.io/lean-virtio/
-> [3] https://google.github.io/lean-virtio/?view=ambs
-> [4] https://github.com/AeneasVerif/aeneas
-> [5] https://github.com/rcore-os/virtio-drivers
-> [6] https://github.com/google/crosvm
-> [7] https://github.com/google/lean-virtio/blob/main/conformance/auditor/QEMU_GUIDE.md
-> [8] https://github.com/weltling/virtio-villain
-> 
-
+Thanks,
+Joe
